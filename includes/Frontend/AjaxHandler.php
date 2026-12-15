@@ -625,7 +625,10 @@ class AjaxHandler {
         ];
         foreach ( $posts as $p ) {
             $info    = $meta[ $p->post_type ] ?? [ 'icon' => '📌', 'label' => __( 'Item', 'community-business-directory' ) ];
-            $url     = 'cbd_business_post' === $p->post_type ? $biz_url : get_permalink( $p );
+            // News posts live on the profile's News Feed tab (About is the default tab).
+            $url     = 'cbd_business_post' === $p->post_type
+                ? ( $biz_url ? add_query_arg( 'biz_tab', 'posts', $biz_url ) : '' )
+                : get_permalink( $p );
             $items[] = [
                 'group'  => 'content',
                 'ts'     => (int) get_post_time( 'U', true, $p ),
