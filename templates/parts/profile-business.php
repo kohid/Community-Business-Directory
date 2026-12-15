@@ -55,7 +55,8 @@ if ($cbd_track_view) {
 	));
 }
 
-$active_tab = sanitize_key($_GET['biz_tab'] ?? 'posts');
+// About is the landing tab; other tabs are reached via ?biz_tab=<slug>.
+$active_tab = sanitize_key($_GET['biz_tab'] ?? 'about');
 $days_order = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 $today_key  = strtolower(gmdate('l'));
 
